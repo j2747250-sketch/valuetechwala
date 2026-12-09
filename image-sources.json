@@ -50,6 +50,7 @@
     "name": "Galaxy S25 FE",
     "path": "assets/products/galaxy-s25-fe.webp",
     "urls": [
+      "https://multimedia.bbycastatic.ca/multimedia/products/1500x1500/194/19439/19439224.jpg",
       "https://cdn.mafrservices.com/pim-content/UAE/media/product/2257954/1757135408/2257954_main.jpg"
     ],
     "label": "Product image"
@@ -59,6 +60,7 @@
     "name": "Galaxy A36",
     "path": "assets/products/galaxy-a36.webp",
     "urls": [
+      "https://www.canex.ca/media/catalog/product/s/a/samsung-galaxy-a36-5g-256gb-ea2-198957128257_b-qfwcm.jpg",
       "https://cdn.mafrservices.com/pim-content/UAE/media/product/2237850/1748284803/2237850_main.jpg"
     ],
     "label": "Product image"
@@ -233,6 +235,7 @@
     "name": "MacBook Air M5 13″",
     "path": "assets/products/macbook-air-m5-13-1tb-midnight.webp",
     "urls": [
+      "https://cdn.mediamart.vn/images/product/macbook-air-m5-13-mdhe4saa-midnight-apple-m5-chip-with-10core-cpu-and-8core-gpu-16gb-512_b9b222f3.jpg",
       "https://www.pbtech.co.nz/imgprod/N/B/NBKAPP351399114.jpg?h=3396419064"
     ],
     "label": "Product image"
@@ -269,6 +272,7 @@
     "name": "MacBook Air M5 13″",
     "path": "assets/products/macbook-air-m5-13-512gb-midnight.webp",
     "urls": [
+      "https://cdn.mediamart.vn/images/product/macbook-air-m5-13-mdhe4saa-midnight-apple-m5-chip-with-10core-cpu-and-8core-gpu-16gb-512_b9b222f3.jpg",
       "https://www.pbtech.co.nz/imgprod/N/B/NBKAPP351399114.jpg?h=3396419064"
     ],
     "label": "Product image"
