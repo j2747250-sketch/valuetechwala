@@ -4,7 +4,7 @@ on:
   push:
     branches: [main, master]
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 concurrency:
@@ -19,8 +19,33 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install Pillow
+      - name: Recover previously downloaded photos (one-time bootstrap)
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: ValueTechWala-built-site
+          run-id: 48301138305
+          github-token: ${{ github.token }}
+          path: _previous-site
+      - name: Reuse recovered local images
+        run: |
+          mkdir -p assets/products
+          if [ -d _previous-site/assets/products ]; then
+            cp -rn _previous-site/assets/products/. assets/products/ || true
+          fi
       - name: Retrieve and validate product photos
         run: python scripts/fetch_images.py
+      - name: Permanently save downloaded product photos in repository
+        continue-on-error: true
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- 'assets/products/*.webp'
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save local product photos [skip ci]'
+            git push origin HEAD:main
+          fi
       - name: Prepare static website
         run: |
           mkdir -p _site
