@@ -289,9 +289,9 @@
   {
     "id": "galaxy-s25-ultra",
     "name": "Galaxy S25 Ultra",
-    "path": "assets/products/galaxy-s25-ultra.webp",
+    "path": "assets/products/galaxy-s25-ultra-front.webp",
     "urls": [
-      "https://images.samsung.com/is/image/samsung/assets/in/2501/smartphones/galaxy-s25-ultra/specs/163x346_Titanium_Black_P3.jpg",
+      "https://api.samsungmobilepress.com/file/B3470FC0A601AEDABAE3A4CFFFDD5A217DC6F71EE8F3916FFEC0F7C4B00331742F3EFDEF219D3E6F0DFD289F3AA4E6522A00B1FDE023600D4DF05FF74AC20D377D066F62850DA724D5A3FE46B4D2400E391CA80E38C9A5AFFCBE5AC0D22E183E305CB055F1E6177038B1CC3091377F47F2B193EA7EC80370D439EDF25BEE6CBCB5F711C0E97AE1AFBB16BD4C6964D1C861C2678E8690DE85A89C126014214633",
       "https://images.samsung.com/is/image/samsung/assets/in/smartphones/galaxy-s25-ultra/buy/S25_Titanium_PDP_1600x864.jpg?imbypass=true"
     ],
     "label": "Product image"
