@@ -285,5 +285,69 @@
       "https://media.binglee.com.au/6/4/7/1/64717ed0ffdfa0f53c66d1ef0b4915c7df6fef87_2TB_5.jpg"
     ],
     "label": "Product image"
+  },
+  {
+    "id": "galaxy-s25-ultra",
+    "name": "Galaxy S25 Ultra",
+    "path": "assets/products/galaxy-s25-ultra.webp",
+    "urls": [
+      "https://images.samsung.com/is/image/samsung/assets/in/2501/smartphones/galaxy-s25-ultra/specs/163x346_Titanium_Black_P3.jpg",
+      "https://images.samsung.com/is/image/samsung/assets/in/smartphones/galaxy-s25-ultra/buy/S25_Titanium_PDP_1600x864.jpg?imbypass=true"
+    ],
+    "label": "Product image"
+  },
+  {
+    "id": "applecare-iphone-15-16-17-2yr",
+    "name": "AppleCare+ for iPhone 15 / 16 / 17",
+    "path": "assets/products/applecare-iphone-15-16-17-2yr.webp",
+    "urls": [
+      "https://image.vandenborre.be/WEB/images/products/superzoom/apple_iphone-17-512gb-sage_7654197_1.jpg"
+    ],
+    "label": "Device reference • plan only"
+  },
+  {
+    "id": "applecare-iphone-pro-pro-max-2yr",
+    "name": "AppleCare+ for iPhone 17 / 18 Pro / Pro Max",
+    "path": "assets/products/applecare-iphone-pro-pro-max-2yr.webp",
+    "urls": [
+      "https://mgstore.az/media/catalog/product/cache/fbd42596869cc4deb59edfc1ed742a64/t/m/tm-dg-sbp-1105-sm-3725_1.png"
+    ],
+    "label": "Device reference • plan only"
+  },
+  {
+    "id": "applecare-macbook-air-13-3yr",
+    "name": "AppleCare+ for MacBook Air 13″",
+    "path": "assets/products/applecare-macbook-air-13-3yr.webp",
+    "urls": [
+      "https://cdn.jiostore.online/v2/jmd-asp/jdprod/wrkr/products/pictures/item/free/original/apple/494743489/0/ACwGO_Qmdy-oIdXEniSXW-MBA-13SL-494743489-i-1.jpg"
+    ],
+    "label": "Device reference • plan only"
+  },
+  {
+    "id": "applecare-macbook-air-15-3yr",
+    "name": "AppleCare+ for MacBook Air 15″",
+    "path": "assets/products/applecare-macbook-air-15-3yr.webp",
+    "urls": [
+      "https://cdn.jiostore.online/v2/jmd-asp/jdprod/wrkr/products/pictures/item/free/original/apple/494743489/0/ACwGO_Qmdy-oIdXEniSXW-MBA-13SL-494743489-i-1.jpg"
+    ],
+    "label": "Mac series reference • plan only"
+  },
+  {
+    "id": "applecare-airpods-2yr",
+    "name": "AppleCare+ for AirPods",
+    "path": "assets/products/applecare-airpods-2yr.webp",
+    "urls": [
+      "https://www.apple.com/in/applecare/images/overview/plans/headphones_single__ev6j5f739ggi_large.jpg"
+    ],
+    "label": "Device reference • plan only"
+  },
+  {
+    "id": "applecare-airpods-pro-3-2yr",
+    "name": "AppleCare+ for AirPods Pro 3",
+    "path": "assets/products/applecare-airpods-pro-3-2yr.webp",
+    "urls": [
+      "https://www.apple.com/v/airpods/ag/images/overview/hero_endframe__calpooy4ucr6_large.jpg"
+    ],
+    "label": "Device reference • plan only"
   }
 ]
