@@ -1,0 +1,53 @@
+name: Build local product images and deploy Pages
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - name: Retrieve and validate product photos
+        run: python scripts/fetch_images.py
+      - name: Prepare static website
+        run: |
+          mkdir -p _site
+          cp index.html logo.webp _site/
+          cp -r assets _site/
+          touch _site/.nojekyll
+      - name: Save completed website as downloadable artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ValueTechWala-built-site
+          path: _site/
+          include-hidden-files: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: image-download-report
+          path: image-download-report.json
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
