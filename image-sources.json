@@ -1,0 +1,285 @@
+[
+  {
+    "id": "iphone-15",
+    "name": "iPhone 15",
+    "path": "assets/products/iphone-15.webp",
+    "urls": [
+      "https://vishalelectronics.com/cdn/shop/files/iPhone-15-kolkata-vishal-electronics-black.png?v=1767345526",
+      "https://brain.com.ua/static/images/prod_img/9/3/U0854693_big_1694679016.jpg"
+    ],
+    "label": "Product image"
+  },
+  {
+    "id": "iphone-16",
+    "name": "iPhone 16",
+    "path": "assets/products/iphone-16.webp",
+    "urls": [
+      "https://www.costco.com.tw/medias/sys_master/images/h77/h1c/274498548203550.jpg"
+    ],
+    "label": "Product image"
+  },
+  {
+    "id": "iphone-17",
+    "name": "iPhone 17",
+    "path": "assets/products/iphone-17.webp",
+    "urls": [
+      "https://image.vandenborre.be/WEB/images/products/superzoom/apple_iphone-17-512gb-sage_7654197_1.jpg"
+    ],
+    "label": "Product image"
+  },
+  {
+    "id": "iphone-17-applecare",
+    "name": "iPhone 17 with AppleCare+",
+    "path": "assets/products/iphone-17-applecare.webp",
+    "urls": [
+      "https://image.vandenborre.be/WEB/images/products/superzoom/apple_iphone-17-512gb-sage_7654197_1.jpg"
+    ],
+    "label": "Product image"
+  },
+  {
+    "id": "galaxy-s25",
+    "name": "Galaxy S25",
+    "path": "assets/products/galaxy-s25.webp",
+    "urls": [
+      "https://multimedia.bbycastatic.ca/multimedia/products/1500x1500/189/18925/18925816.jpg"
+    ],
+    "label": "Product image"
+  },
+  {
+    "id": "galaxy-s25-fe",
+    "name": "Galaxy S25 FE",
+    "path": "assets/products/galaxy-s25-fe.webp",
+    "urls": [
+      "https://cdn.mafrservices.com/pim-content/UAE/media/product/2257954/1757135408/2257954_main.jpg"
+    ],
+    "label": "Product image"
+  },
+  {
+    "id": "galaxy-a36",
+    "name": "Galaxy A36",
+    "path": "assets/products/galaxy-a36.webp",
+    "urls": [
+      "https://cdn.mafrservices.com/pim-content/UAE/media/product/2237850/1748284803/2237850_main.jpg"
+    ],
+    "label": "Product image"
+  },
+  {
+    "id": "galaxy-a17",
+    "name": "Galaxy A17",
+    "path": "assets/products/galaxy-a17.webp",
+    "urls": [
+      "https://www.mobile.com.bd/uploads/products/69ef139898b54_1777275800.webp",
+      "https://media2.nbb-cdn.de/images/products/Galaxy-A17-5G-Blau-Front-Back_ddd0.png"
+    ],
+    "label": "Product image"
+  },
+  {
+    "id": "vivo-y11-5g",
+    "name": "Vivo Y11 5G",
+    "path": "assets/products/vivo-y11-5g.webp",
+    "urls": [
+      "https://images.hindustantimes.com/tech/htmobile4/vivo-y11-5g/images/710PTfW5WQL.-SL1500-.jpg?height=500&impolicy=new-ht-20210112&width=500"
+    ],
+    "label": "Product image"
+  },
+  {
+    "id": "vivo-t5-lite-5g",
+    "name": "Vivo T5 Lite 5G",
+    "path": "assets/products/vivo-t5-lite-5g.webp",
+    "urls": [
+      "https://media-ik.croma.com/Croma%20Assets/Communication/Mobiles/Images/323463_0_UsXnZJvXi.png?updatedAt=1784195503611"
+    ],
+    "label": "Product image"
+  },
+  {
+    "id": "oneplus-n6x",
+    "name": "OnePlus N6X",
+    "path": "assets/products/oneplus-n6x.webp",
+    "urls": [
+      "https://www.superplanshet.ru/images/OnePlus_N6x_JKh14144.jpg"
+    ],
+    "label": "Product image"
+  },
+  {
+    "id": "iphone-17-pro-silver",
+    "name": "iPhone 17 Pro",
+    "path": "assets/products/iphone-17-pro-silver.webp",
+    "urls": [
+      "https://mgstore.az/media/catalog/product/cache/fbd42596869cc4deb59edfc1ed742a64/t/m/tm-dg-sbp-1105-sm-3725_1.png"
+    ],
+    "label": "Product image"
+  },
+  {
+    "id": "iphone-17-pro-max-deep-blue",
+    "name": "iPhone 17 Pro Max",
+    "path": "assets/products/iphone-17-pro-max-deep-blue.webp",
+    "urls": [
+      "https://rdc-online.ro/image/cache/catalog/produse/APPLE/17%20PRO/61LFeKye45L._AC_SL1500_-750x750h.jpg"
+    ],
+    "label": "Product image"
+  },
+  {
+    "id": "iphone-18-pro-max-burgundy",
+    "name": "iPhone 18 Pro Max",
+    "path": "assets/products/iphone-18-pro-max-burgundy.webp",
+    "urls": [
+      "https://www.telia.fi/yrityksille/kauppa/_assets/Products/Devices/Product/Apple/iPhone%2018%20Pro%20Max/apple-iphone-18-pro-max-burgundy-01.png",
+      "https://images.kabum.com.br/produtos/fotos/sync_mirakl/1076489/xlarge/Apple-Iphone-18-Pro-Max-A3473-Esim-256gb-12gb-Ram-De-6-9-48-48-48mp-18mp-Burgundy_1790354322.webp",
+      "https://bestshop.com.py/img/1000x1000/products/599107242/iphone-18-pro-max-256gb-a3473-ll-a-esim-burgundy-cover-c.jpg"
+    ],
+    "label": "Retailer reference photo"
+  },
+  {
+    "id": "galaxy-f70e-5g",
+    "name": "Galaxy F70e 5G",
+    "path": "assets/products/galaxy-f70e-5g.webp",
+    "urls": [
+      "https://www.superplanshet.ru/images/Samsung_Galaxy_F70e_5G_1414_14A80kK.jpg"
+    ],
+    "label": "Product image"
+  },
+  {
+    "id": "dell-15-core-3-100u",
+    "name": "Dell 15",
+    "path": "assets/products/dell-15-core-3-100u.webp",
+    "urls": [
+      "https://dellstatic.luroconnect.com/media/catalog/product/cache/74ae05ef3745aec30d7f5a287debd7f5/l/a/laptop-dell-dc15250nt-bk-plastic-fpr-gallery-1.jpg"
+    ],
+    "label": "Product image"
+  },
+  {
+    "id": "dell-alienware-r7-260-3050",
+    "name": "Dell Alienware",
+    "path": "assets/products/dell-alienware-r7-260-3050.webp",
+    "urls": [
+      "https://api.tech-offer.com/static/vw5kt-dell-alienware-15-gaming-laptop-techoffer-best-laptop-shop-in-uae-3.webp"
+    ],
+    "label": "Series photo • variant may differ"
+  },
+  {
+    "id": "dell-alienware-r7-260-4050",
+    "name": "Dell Alienware",
+    "path": "assets/products/dell-alienware-r7-260-4050.webp",
+    "urls": [
+      "https://api.tech-offer.com/static/vw5kt-dell-alienware-15-gaming-laptop-techoffer-best-laptop-shop-in-uae-3.webp"
+    ],
+    "label": "Series photo • variant may differ"
+  },
+  {
+    "id": "hp-15-fd1444tu",
+    "name": "HP 15-fd1444TU",
+    "path": "assets/products/hp-15-fd1444tu.webp",
+    "urls": [
+      "https://vishalperipherals.com/cdn/shop/files/c08510602_1_4.png?v=1763363091&width=550"
+    ],
+    "label": "Product image"
+  },
+  {
+    "id": "hp-victus-15-fa2197tx",
+    "name": "HP Victus 15-fa2197TX",
+    "path": "assets/products/hp-victus-15-fa2197tx.webp",
+    "urls": [
+      "https://s3n.cashify.in/cashify/product/img/xhdpi/06d68cd5-d561.jpg"
+    ],
+    "label": "Product image"
+  },
+  {
+    "id": "hp-victus-15-fa2381tx",
+    "name": "HP Victus 15-fa2381TX",
+    "path": "assets/products/hp-victus-15-fa2381tx.webp",
+    "urls": [
+      "https://www.pricekeeda.com/uploads/product/46523/hp-victus-15-fa2405tx-cf5l7pa-laptop6a2f89cb7fac1.jpg"
+    ],
+    "label": "Series photo • variant may differ"
+  },
+  {
+    "id": "hp-victus-15-fa2506tx",
+    "name": "HP Victus 15-fa2506TX",
+    "path": "assets/products/hp-victus-15-fa2506tx.webp",
+    "urls": [
+      "https://img-prd-pim.poorvika.com/product/HP-victus-gaming-amd-ryzen-7-7445hs-windows-11-home-laptop-15-fb3118ax-performance-blue-16gb-512gb-Front-View.png"
+    ],
+    "label": "Series photo • variant may differ"
+  },
+  {
+    "id": "hp-victus-15-fa2652tx",
+    "name": "HP Victus 15-fa2652TX",
+    "path": "assets/products/hp-victus-15-fa2652tx.webp",
+    "urls": [
+      "https://s3n.cashify.in/cashify/product/img/xhdpi/06d68cd5-d561.jpg"
+    ],
+    "label": "Series photo • variant may differ"
+  },
+  {
+    "id": "hp-victus-15-fb3118ax",
+    "name": "HP Victus 15-fb3118AX",
+    "path": "assets/products/hp-victus-15-fb3118ax.webp",
+    "urls": [
+      "https://img-prd-pim.poorvika.com/product/HP-victus-gaming-amd-ryzen-7-7445hs-windows-11-home-laptop-15-fb3118ax-performance-blue-16gb-512gb-Front-View.png"
+    ],
+    "label": "Product image"
+  },
+  {
+    "id": "macbook-air-m5-13-1tb-starlight",
+    "name": "MacBook Air M5 13″",
+    "path": "assets/products/macbook-air-m5-13-1tb-starlight.webp",
+    "urls": [
+      "https://www.jbhifi.com.au/cdn/shop/files/748034-Product-0-I-639081654878962137_1024x1024.jpg"
+    ],
+    "label": "Product image"
+  },
+  {
+    "id": "macbook-air-m5-13-1tb-midnight",
+    "name": "MacBook Air M5 13″",
+    "path": "assets/products/macbook-air-m5-13-1tb-midnight.webp",
+    "urls": [
+      "https://www.pbtech.co.nz/imgprod/N/B/NBKAPP351399114.jpg?h=3396419064"
+    ],
+    "label": "Product image"
+  },
+  {
+    "id": "macbook-air-m5-13-512gb-sky-blue",
+    "name": "MacBook Air M5 13″",
+    "path": "assets/products/macbook-air-m5-13-512gb-sky-blue.webp",
+    "urls": [
+      "https://s3-ap-southeast-2.amazonaws.com/wc-prod-pim/JPEG_1000x1000/MBAM5TSTBE_macbook_air_13_m5_10_core_cpu_10_core_gpu_16gb_1tb_sky_blue.jpg"
+    ],
+    "label": "Product image"
+  },
+  {
+    "id": "macbook-air-m5-13-512gb-starlight",
+    "name": "MacBook Air M5 13″",
+    "path": "assets/products/macbook-air-m5-13-512gb-starlight.webp",
+    "urls": [
+      "https://www.jbhifi.com.au/cdn/shop/files/748034-Product-0-I-639081654878962137_1024x1024.jpg"
+    ],
+    "label": "Product image"
+  },
+  {
+    "id": "macbook-air-m5-13-512gb-silver",
+    "name": "MacBook Air M5 13″",
+    "path": "assets/products/macbook-air-m5-13-512gb-silver.webp",
+    "urls": [
+      "https://cdn.jiostore.online/v2/jmd-asp/jdprod/wrkr/products/pictures/item/free/original/apple/494743489/0/ACwGO_Qmdy-oIdXEniSXW-MBA-13SL-494743489-i-1.jpg"
+    ],
+    "label": "Product image"
+  },
+  {
+    "id": "macbook-air-m5-13-512gb-midnight",
+    "name": "MacBook Air M5 13″",
+    "path": "assets/products/macbook-air-m5-13-512gb-midnight.webp",
+    "urls": [
+      "https://www.pbtech.co.nz/imgprod/N/B/NBKAPP351399114.jpg?h=3396419064"
+    ],
+    "label": "Product image"
+  },
+  {
+    "id": "seagate-expansion-2tb",
+    "name": "Seagate Expansion 2TB",
+    "path": "assets/products/seagate-expansion-2tb.webp",
+    "urls": [
+      "https://media.binglee.com.au/6/4/7/1/64717ed0ffdfa0f53c66d1ef0b4915c7df6fef87_2TB_5.jpg"
+    ],
+    "label": "Product image"
+  }
+]
