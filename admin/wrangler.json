@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "vtw-login",
+  "main": "login-worker.mjs",
+  "compatibility_date": "2026-01-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "kv_namespaces": [
+    { "binding": "OTPS", "id": "0727aece054b4cdc8fa8d195f91dde8e" }
+  ],
+  "vars": {
+    "LOGIN_EMAIL": "support@valuetechwala.com"
+  }
+}

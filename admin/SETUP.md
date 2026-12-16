@@ -20,12 +20,20 @@ valuetechwala.com →  your visitors see it live (~1 min)
 
 ## One-time setup (do this ONCE)
 
-### 0. Set a password for the admin panel (10 seconds)
-The first time *you* open the panel it asks you to **create a password**. From then on the panel is locked — it shows the product list, the editor and the Publish button only after you enter it.
+### 0. Log in with a code by email (OTP)
+The panel is locked for everyone. To open it you press **Send login code**, and a **6-digit code is emailed to `support@valuetechwala.com`** — enter it and you're in. Only someone who can read that inbox can get in. The code is single-use, valid 10 minutes; after a successful login the panel stays unlocked on your device for 10 minutes.
 
-- The password is stored **only in your own browser**, on your device (a salted SHA-256 hash in localStorage) — it is never sent anywhere and the panel never runs without it.
-- If you use a different device or browser, you'll get the "create your password" screen again — set it there too.
-- Forgot it? Clear the browser's site data for `valuetechwala.com` (or delete the `vtw.admin.auth` key) and set a new one. That's the same as anyone else's view — the password protects against drive-by visitors, not someone who has your browser profile.
+**How it's wired (already deployed for you):**
+- The panel's source contains *no* secret. It just calls a tiny **relay** — a Cloudflare Worker at `https://vtw-login.rupeeresolve-tools.workers.dev` (free tier).
+- The relay is where the sensitive things live, server-side: your **Resend API key** (sends the email) and an **OTP signing secret** (issues 10-minute login sessions). GitHub Pages is static and can't send mail, and a key in the panel would be readable in DevTools — so both live only in the worker.
+- The worker source is in [`admin/login-worker.mjs`](login-worker.mjs); its Cloudflare config (KV namespace `OTPS`, `LOGIN_EMAIL`) is in [`admin/wrangler.json`](wrangler.json). `OTP_SECRET` is already set in Cloudflare; `RESEND_API_KEY` is set from your Resend account.
+
+**If the relay ever needs re-deploying** (e.g. you move hosts or a secret rotates): `cd admin && npx wrangler deploy --config wrangler.json`, then set the two secrets with `npx wrangler secret put RESEND_API_KEY` / `OTP_SECRET`. The panel already points at the deployed URL by default, so no panel change is needed unless the URL changes.
+
+Notes:
+- Resend's free tier is ~100 emails/day — plenty. By default mail shows as from Resend's onboarding domain; to brand it, verify your domain at Resend → Domains and set the worker's `RESEND_FROM` variable.
+- The relay rate-limits both `/send` (3/10min/IP) and `/verify` (10/10min/IP) and voids a code after 5 wrong guesses, so brute-forcing the 6-digit code isn't viable.
+- If you rotate `OTP_SECRET`, in-flight sessions (max 10 min) just die — you log in again.
 
 ### 1. Create a GitHub token (5 minutes)
 1. GitHub → your avatar → **Settings** → **Developer settings** → **Personal access tokens** → **Tokens (fine-grained)** → **Generate new token**.
@@ -47,7 +55,7 @@ That's the one-time setup. Done.
 
 ## Daily use (add / change / remove products)
 
-1. Open the admin panel.
+1. Open the admin panel and **sign in**: *Send login code* → check `support@valuetechwala.com` → enter the 6-digit code. (You stay signed in for 10 minutes.)
 2. **Add a product:** `+ Add product` → fill name, brand, category, label, specs, price.
    - For “from ₹” / “ask for a quote” style pricing, leave **Price** blank and put the text in **OR custom price text**.
 3. **Photo:** drop an image on the **Photo** box. It's resized to 900px max and compressed to WebP right in your browser — you never upload the original.
@@ -83,11 +91,16 @@ In the admin's **Store settings**: WhatsApp number (used by every “Ask on What
 | `styles.css` | The look | only for design |
 | `data/catalog.js` | **All your products + settings** | **via the admin panel** |
 | `admin/admin.html` | The admin dashboard | no |
+| `admin/login-worker.mjs` | The OTP relay (deployed to Cloudflare, step 0) | only on Cloudflare |
+| `admin/wrangler.json` | The relay's Cloudflare config (KV + vars) | only when re-deploying the relay |
 | `assets/products/*.webp` | Product photos | via the admin's photo uploader |
 | `.github/workflows/pages.yml` | Auto-deploys the folder to Pages | no |
 
 ## Troubleshooting
 
+- **“Send login code” says `relay not configured: RESEND_API_KEY missing`** → the relay's email key isn't set yet. Create one at [resend.com → API Keys](https://resend.com/api/keys) and set it: `cd admin && echo "re_…" | npx wrangler secret put RESEND_API_KEY --config wrangler.json`.
+- **“Relay unreachable / didn't respond”** → the Cloudflare worker is down or the URL changed. Re-check the relay URL in the panel's **Relay settings**, or re-deploy (step 0 above).
+- **“too many requests — wait a few minutes”** → rate limit (3 codes / 10 min / IP). Wait, or verify you're on a stable connection.
 - **“Publish failed: 401”** → the token is invalid or expired. Regenerate it (step 1 above) and paste the new one.
 - **“Publish failed: 403 / Repository access”** → the token doesn't have *Contents: Read and write* on this repo. Regenerate with that permission.
 - **“Publish failed: 404”** → the repo name in the panel is wrong. It should be exactly `j2747250-sketch/valuetechwala`.
@@ -96,6 +109,7 @@ In the admin's **Store settings**: WhatsApp number (used by every “Ask on What
 
 ## Security note
 
-- **Password gate** — the admin panel boots locked and only shows the dashboard after your password. It's a client-side lock (GitHub Pages has no server to do real logins), so it stops casual visitors, not someone inspecting the source. The layer that actually protects your repo is the next one:
-- **GitHub token** — the only real credential involved lives in *your* browser only. Without it the panel can do nothing (publishing a blank/no-token publish is a friendly no-op), and even with it, the token can only touch this one repo.
-- Nothing on the public site holds credentials. If you ever want the panel itself undiscoverable, move `admin/admin.html` to a less obvious path — the gate works anywhere.
+- **OTP by email** — the panel boots locked and only opens with a code emailed to `support@valuetechwala.com`. The code is 6 digits, single-use, expires in 10 minutes, and the relay limits sends (3 per IP per 10 minutes) and wrong guesses (5 per code). The credential that matters is **your email inbox**, not anything in the page source.
+- **Relay holds the secrets** — the Resend API key and the session-signing secret live in the Cloudflare Worker's *Secrets*, never in the repo or the panel. A leaked repo still can't send logins.
+- **GitHub token** — the other credential involved lives only in *your* browser. Without it the panel can do nothing, and with it the token can only touch this one repo.
+- If the relay worker is ever deleted/lost: it's ~150 lines, re-deploy it in 5 minutes, and set the same `OTP_SECRET` if you want old sessions to keep working (otherwise just log in again).
