@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin · ValueTechWala</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"Inter";src:url("../assets/fonts/inter-var.woff2") format("woff2");font-weight:300 800;font-display:swap}
+:root{
+  --bg:#F5F5F0;--surface:#fff;--surface-2:#F0F0EA;--ink:#141714;--ink-soft:#3c423d;--muted:#71786f;
+  --line:#E6E5DE;--line-strong:#d5d4cc;--accent:#C9F24F;--accent-ink:#1a2f0c;--green:#1D9E55;
+  --wa:#128C4B;--danger:#C43C2E;--warn:#B9791A;
+  --radius:14px;--shadow:0 1px 2px rgba(20,23,20,.05),0 10px 30px -14px rgba(20,23,20,.14);
+  --font:"Inter",ui-sans-serif,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:4px}
+h1,h2,h3{font-weight:700;letter-spacing:-.01em;margin:0}
+.muted{color:var(--muted)}
+.hidden{display:none!important}
+
+/* shell */
+.shell{max-width:1180px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:40;background:rgba(245,245,240,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .row{display:flex;align-items:center;justify-content:space-between;gap:16px;height:62px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:34px;height:34px;border-radius:9px}
+.brand .t{font-weight:800;letter-spacing:-.02em}
+.brand .t span{color:var(--muted);font-weight:600}
+.brand .pill{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);background:var(--accent);padding:4px 8px;border-radius:99px}
+.saveState{display:flex;align-items:center;gap:12px}
+.saveState .hint{font-size:12px;color:var(--muted);max-width:300px;text-align:right}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border-radius:10px;font-weight:650;font-size:13.5px;transition:.15s}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn svg{width:16px;height:16px}
+.btn-primary{background:var(--ink);color:#fff}
+.btn-primary:hover{background:#000}
+.btn-accent{background:var(--accent);color:var(--accent-ink)}
+.btn-accent:hover{box-shadow:0 8px 20px -8px rgba(201,242,79,.6)}
+.btn-ghost{background:var(--surface);border:1px solid var(--line-strong)}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn-danger{background:#FCEDEA;color:var(--danger);border:1px solid #F3C9C2}
+.btn-danger:hover{background:#F8DAD4}
+.btn-sm{min-height:34px;padding:0 11px;font-size:12.5px;border-radius:8px}
+
+/* layout */
+.layout{display:grid;grid-template-columns:360px 1fr;gap:0;align-items:start;padding:22px 0 60px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.panel-head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.panel-head h2{font-size:15px}
+.panel-body{padding:18px}
+section.card{margin-bottom:18px}
+section.card>.panel-body{padding:16px}
+
+/* list */
+.list-tools{display:flex;gap:8px;margin-bottom:12px}
+.list-tools .search{flex:1;display:flex;align-items:center;gap:7px;background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:0 10px;min-height:36px}
+.list-tools .search svg{width:14px;height:14px;color:var(--muted)}
+.list-tools .search input{border:0;outline:0;background:transparent;min-width:0;flex:1}
+.plist{max-height:64vh;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.pitem{display:flex;align-items:center;gap:11px;padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer;position:relative}
+.pitem:last-child{border-bottom:0}
+.pitem:hover{background:var(--surface-2)}
+.pitem.sel{background:#F4FBEF;box-shadow:inset 3px 0 0 var(--green)}
+.pitem .thumb{width:42px;height:42px;flex-shrink:0;border-radius:9px;background:var(--surface-2);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;color:var(--muted);font-weight:800}
+.pitem .thumb img{width:100%;height:100%;object-fit:contain}
+.pitem .meta{min-width:0;flex:1}
+.pitem .meta .n{font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pitem .meta .s{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pitem .p{font-weight:700;font-size:12.5px;color:var(--ink-soft);white-space:nowrap}
+.pitem .star{position:absolute;right:10px;top:8px;color:var(--accent-ink)}
+.badge-cat{font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2);border-radius:5px;padding:2px 5px;margin-left:6px}
+.empty-list{padding:30px;text-align:center;color:var(--muted)}
+
+/* form fields */
+.field{display:block;margin-bottom:12px}
+.field>span{display:block;font-size:11.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.inp,.sel,.txt{width:100%;border:1px solid var(--line-strong);border-radius:9px;padding:10px 12px;background:var(--surface);font-size:14px;outline:none}
+.inp:focus,.sel:focus,.txt:focus{border-color:var(--ink)}
+.txt{resize:vertical;min-height:60px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+.check{display:flex;align-items:center;gap:9px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface-2);cursor:pointer;user-select:none}
+.check input{width:16px;height:16px;accent-color:var(--green)}
+.check .lb{font-size:13px;font-weight:600}
+.check .lb small{display:block;color:var(--muted);font-weight:500;font-size:11.5px}
+.hint{font-size:12px;color:var(--muted);line-height:1.5}
+.hint code{background:var(--surface-2);border-radius:4px;padding:1px 5px;font-size:11px}
+
+/* image editor */
+.img-box{display:grid;grid-template-columns:130px 1fr;gap:14px;align-items:start}
+.img-preview{width:130px;height:100px;border:1px dashed var(--line-strong);border-radius:10px;background:var(--surface-2);display:grid;place-items:center;overflow:hidden;position:relative}
+.img-preview img{width:100%;height:100%;object-fit:contain}
+.img-preview .none{color:var(--muted);font-size:11px;text-align:center;padding:8px}
+.img-tools{display:flex;flex-direction:column;gap:9px}
+.drop{border:1.5px dashed var(--line-strong);border-radius:10px;padding:14px;text-align:center;color:var(--muted);cursor:pointer;font-size:12.5px;transition:.15s}
+.drop:hover{border-color:var(--green);color:var(--ink)}
+.drop.drag{border-color:var(--green);background:#F4FBEF}
+
+/* settings */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* publish */
+.pub-card{background:var(--ink);color:#fff;border-color:#000}
+.pub-card .panel-body{color:#cfd6cd}
+.pub-card h2{color:#fff}
+.pub-card .hint{color:#9aa39a}
+.token-row{display:flex;gap:8px}
+.token-row .inp{flex:1;background:#0e120f;border-color:#2a332c;color:#fff}
+.status{font-size:12.5px;margin-top:10px;line-height:1.55;border-radius:9px;padding:10px 12px}
+.status.ok{background:#0f2a1c;color:#8ee6b4;border:1px solid #1d4a31}
+.status.err{background:#2a1410;color:#f2a79b;border:1px solid #4a211a}
+.status.info{background:#0e120f;color:#9aa39a;border:1px solid #2a332c}
+.status .link{color:var(--accent);text-decoration:underline;font-weight:600}
+.kbd-note{margin-top:8px;font-size:11.5px;color:#8b948b}
+
+/* preview mini card */
+.preview{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.preview .ph{aspect-ratio:4/3;background:var(--surface-2);display:grid;place-items:center;position:relative}
+.preview .ph img{max-height:84%;max-width:78%;object-fit:contain}
+.preview .bd{padding:13px 15px}
+.preview .bd .b{font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.preview .bd h3{font-size:16px;margin:3px 0 6px}
+.preview .bd .pr{font-family:var(--font);font-size:20px;font-weight:800}
+.preview .bd .pr .q{font-size:14px}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,10px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:11px;font-size:13px;font-weight:600;z-index:90;opacity:0;pointer-events:none;transition:.2s;max-width:calc(100% - 40px);text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* dialogs */
+dialog{border:0;border-radius:var(--radius);max-width:460px;width:calc(100% - 40px);padding:24px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(15,18,14,.5)}
+dialog h3{font-size:18px;margin-bottom:8px}
+dialog p{color:var(--muted);font-size:13.5px;line-height:1.6;margin:0}
+dialog .da{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+dialog ol{margin:8px 0;padding-left:20px;color:var(--ink-soft);font-size:13px;line-height:1.7}
+dialog code{background:var(--surface-2);border-radius:4px;padding:1px 5px;font-size:12px}
+
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .plist{max-height:38vh}
+  .top .hint{display:none}
+}
+@media(max-width:520px){
+  .row2,.row3,.grid2,.img-box{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+  <symbol id="a-search" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></g></symbol>
+  <symbol id="a-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="a-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="a-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.7-4.4 4 1.2 5.8L12 16.9 6.7 19.4l1.2-5.8-4.4-4 5.9-.7z" fill="currentColor"/></symbol>
+  <symbol id="a-star-o" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.7-4.4 4 1.2 5.8L12 16.9 6.7 19.4l1.2-5.8-4.4-4 5.9-.7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="a-up" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="a-dl" viewBox="0 0 24 24"><path d="M12 4v11m-5-4 5 5 5-5M4 19h16" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="a-github" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.47-1.1-1.47-.9-.62.07-.6.07-.6.99.07 1.51 1.02 1.51 1.02.88 1.5 2.3 1.07 2.87.82.09-.65.34-1.08.62-1.33-2.14-.25-4.4-1.07-4.4-4.78 0-1.06.38-1.92 1-2.6-.1-.24-.44-1.23.1-2.58 0 0 .82-.26 2.7 1a9.4 9.4 0 0 1 5 0c1.88-1.26 2.7-1 2.7-1 .54 1.35.2 2.34.1 2.58.64.68 1 1.54 1 2.6 0 3.72-2.27 4.53-4.43 4.77.35.3.66.9.66 1.82v2.7c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" fill="currentColor"/></symbol>
+  <symbol id="a-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="a-copy" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></g></symbol>
+</svg>
+
+<div class="top"><div class="shell row">
+  <div class="brand">
+    <img src="../logo.webp" alt="ValueTechWala">
+    <div class="t">ValueTech<span>Wala</span></div>
+    <span class="pill">Store Admin</span>
+  </div>
+  <div class="saveState">
+    <span class="hint" id="sourceHint">Loading…</span>
+    <button class="btn btn-ghost btn-sm" id="loadBtn"><svg><use href="#a-dl"/></svg> Load file</button>
+    <button class="btn btn-accent btn-sm" id="publishBtn" style="min-height:38px"><svg><use href="#a-up"/></svg> Publish</button>
+  </div>
+</div></div>
+
+<div class="shell layout">
+  <!-- LEFT: product list -->
+  <div>
+    <section class="panel card">
+      <div class="panel-head">
+        <h2>Products <span class="muted" id="pCount" style="font-weight:600"></span></h2>
+        <button class="btn btn-primary btn-sm" id="addBtn"><svg><use href="#a-plus"/></svg> Add product</button>
+      </div>
+      <div class="panel-body" style="padding:14px">
+        <div class="list-tools">
+          <label class="search"><svg><use href="#a-search"/></svg><input id="listSearch" placeholder="Filter products…"></label>
+        </div>
+        <div class="plist" id="plist"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- RIGHT: editor + settings -->
+  <div>
+    <!-- EDITOR -->
+    <section class="panel card" id="editorPanel">
+      <div class="panel-head">
+        <h2 id="editorTitle">Product</h2>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-ghost btn-sm" id="dupBtn" title="Duplicate"><svg><use href="#a-copy"/></svg> Duplicate</button>
+          <button class="btn btn-danger btn-sm" id="delBtn"><svg><use href="#a-trash"/></svg> Delete</button>
+        </div>
+      </div>
+      <div class="panel-body" id="editorBody"></div>
+    </section>
+
+    <!-- PREVIEW -->
+    <section class="panel card">
+      <div class="panel-head"><h2>Live card preview</h2></div>
+      <div class="panel-body">
+        <div class="preview" style="max-width:300px" id="preview"></div>
+        <p class="hint" style="margin-top:12px">This is exactly how the product appears on the store.</p>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="panel card">
+      <div class="panel-head"><h2>Store settings</h2></div>
+      <div class="panel-body">
+        <div class="row2">
+          <label class="field"><span>WhatsApp number</span><input class="inp" id="cfg_wa" placeholder="919463643374"></label>
+          <label class="field"><span>Instagram link</span><input class="inp" id="cfg_ig" placeholder="https://www.instagram.com/valuetechwala/"></label>
+        </div>
+        <label class="field"><span>Public site URL (for share links)</span><input class="inp" id="cfg_url" placeholder="https://valuetechwala.com/"></label>
+        <p class="hint">These are saved into <code>catalog.js</code> on publish. The WhatsApp number is used by every "Ask on WhatsApp" button on the store.</p>
+      </div>
+    </section>
+
+    <!-- PUBLISH -->
+    <section class="panel pub-card">
+      <div class="panel-head" style="border-color:#2a332c"><h2>Publish to your store</h2></div>
+      <div class="panel-body">
+        <p class="hint">Changes live on <b>valuetechwala.com</b> the moment you push to GitHub. Two ways:</p>
+
+        <div style="margin:16px 0" class="grid2">
+          <label class="field" style="margin:0"><span style="color:#9aa39a">GitHub owner / repo</span>
+            <input class="inp" id="gh_repo" placeholder="j2747250-sketch/valuetechwala" style="background:#0e120f;border-color:#2a332c;color:#fff"></label>
+          <label class="field" style="margin:0"><span style="color:#9aa39a">Branch</span>
+            <input class="inp" id="gh_branch" placeholder="main" style="background:#0e120f;border-color:#2a332c;color:#fff"></label>
+        </div>
+
+        <label class="field"><span style="color:#9aa39a">GitHub Personal Access Token</span>
+          <div class="token-row">
+            <input class="inp" id="gh_token" type="password" placeholder="ghp_… or github_pat_…">
+            <button class="btn btn-ghost" id="tokenBtn" style="background:#0e120f;border-color:#2a332c;color:#fff">Save</button>
+          </div>
+          <div class="kbd-note">The token stays in your browser only — it's sent directly to <b>github.com</b> and nowhere else. A fine-grained token with just <b>Contents: Read &amp; Write</b> on this repo is all you need. <button id="tokenHelp" style="color:var(--accent);font-weight:600;text-decoration:underline;cursor:pointer;background:none;border:0;font:inherit">How to create one?</button></div>
+        </label>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+          <button class="btn btn-accent" id="doPublish"><svg><use href="#a-up"/></svg> Publish with token</button>
+          <button class="btn btn-ghost" id="doDownload"><svg><use href="#a-dl"/></svg> Download files instead</button>
+        </div>
+        <div class="status hidden" id="pubStatus"></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- dialogs -->
+<dialog id="tokenDialog">
+  <h3>Create a token in 30 seconds</h3>
+  <p>One time only. After this, publishing is just a button.</p>
+  <ol>
+    <li>Go to <code>github.com/settings/personal-access-tokens</code></li>
+    <li>Click <b>Generate new token → Fine-grained</b></li>
+    <li>Repository: pick only <b>valuetechwala</b>. Permission: <b>Contents</b> → <b>Read and write</b>. (Leave everything else off.)</li>
+    <li>Copy the token and paste it above.</li>
+  </ol>
+  <div class="da"><button class="btn btn-primary" onclick="this.closest('dialog').close()">Got it</button></div>
+</dialog>
+
+<dialog id="confirmDialog">
+  <h3 id="confirmTitle">Are you sure?</h3>
+  <p id="confirmMsg"></p>
+  <div class="da"><button class="btn btn-ghost" id="confirmCancel">Cancel</button><button class="btn btn-danger" id="confirmOk">Confirm</button></div>
+</dialog>
+
+<input type="file" id="loadInput" accept=".js,.json,.txt" class="hidden">
+<input type="file" id="imgInput" accept="image/*" class="hidden">
+
+<div id="toast"></div>
+
+<script>
+/* ============================================================
+   ValueTechWala Admin  —  vanilla, no build step
+   ============================================================ */
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const KEY="vtw.catalog.json", TOKEN="vtw.gh.token", REPO="vtw.gh.repo";
+let CAT = { config:{whatsappNumber:"",publicSiteUrl:"",instagram:""}, products:[] };
+let selId = null;
+const imgBlob = new Map(); // id -> {blob,url,name} for images not yet in the repo
+
+/* ---------- data: load / persist ---------- */
+function slugify(s){return (s||"item").toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||"item";}
+function newId(base){
+  const s=slugify(base); const seen=new Set(CAT.products.map(p=>p.id));
+  if(!seen.has(s)) return s; let i=2; while(seen.has(s+"-"+i)) i++; return s+"-"+i;
+}
+function loadFromText(text){
+  let json=null;
+  // Use the LAST "window.CATALOG" so a header comment that mentions it can't confuse the parser.
+  const idx=text.lastIndexOf("window.CATALOG");
+  if(idx!==-1){
+    const eq=text.indexOf("=",idx);
+    const m=text.slice(eq+1).match(/^\s*(\{[\s\S]*\})\s*;?\s*$/);
+    if(m){ try{ json=JSON.parse(m[1]); }catch(_){} }
+  }
+  if(!json){ try{ json=JSON.parse(text); }catch(_){ json=null; } }
+  if(!json||!Array.isArray(json.products)) throw new Error("Couldn't read this file as a catalogue.");
+  CAT.config=Object.assign(CAT.config, json.config||{});
+  CAT.products=json.products.map(normProduct);
+}
+function normProduct(p){
+  return {
+    id:p.id||newId(p.name), name:p.name||"Untitled", brand:p.brand||"",
+    category:p.category||"phone", specs:Array.isArray(p.specs)?p.specs:[],
+    condition:p.condition||"Brand new · Sealed pack", price:(p.price==null?p.price:parseFloat(p.price)),
+    priceText:p.priceText||"", image:p.image||"", imageLabel:p.imageLabel||"",
+    featured:!!p.featured, createdAt:p.createdAt||Date.now(),
+  };
+}
+function saveLocal(){ try{ localStorage.setItem(KEY, JSON.stringify(CAT)); }catch(_){} }
+function setSourceHint(mode){
+  $("#sourceHint").textContent =
+    mode==="live" ? "Loaded from data/catalog.js" :
+    mode==="local" ? "Loaded from this browser (offline)" :
+    mode==="file" ? "Loaded from a file" : "No catalogue yet — add products or load a file";
+}
+
+/* ---------- persistence of image uploads ---------- */
+function previewSrc(p){
+  const b=imgBlob.get(p.id);
+  if(b) return b.url;
+  if(p.image) return "../"+p.image; // works when served from repo root
+  return "";
+}
+
+/* ---------- image compression (canvas -> webp/jpg) ---------- */
+async function processImageFile(file){
+  const img=await new Promise((res,rej)=>{const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=u;});
+  const MAX=900; let w=img.width,h=img.height;
+  if(Math.max(w,h)>MAX){const k=MAX/Math.max(w,h);w=Math.round(w*k);h=Math.round(h*k);}
+  const c=document.createElement("canvas");c.width=w;c.height=h;
+  const ctx=c.getContext("2d");
+  // white background so JPEG doesn't get black padding on transparent art
+  ctx.fillStyle="#fff";ctx.fillRect(0,0,w,h);
+  ctx.drawImage(img,0,0,w,h);
+  // try webp, fall back to jpeg (toBlob's callback is its FIRST argument)
+  const toBlob=(type,q)=>new Promise(res=>c.toBlob(res,type,q));
+  const webp=await toBlob("image/webp",0.85);
+  let blob=webp,ext="webp";
+  if(!blob||!blob.size){ blob=await toBlob("image/jpeg",0.85); ext="jpeg"; }
+  if(!blob) throw new Error("Could not process image in this browser.");
+  return {blob,ext,w,h};
+}
+
+/* ---------- catalogue -> catalog.js text ---------- */
+function buildCatalogText(){
+  const cat={config:CAT.config,products:CAT.products.map(p=>{
+    const o={id:p.id,name:p.name,brand:p.brand,category:p.category,specs:p.specs,condition:p.condition};
+    o.price=p.priceText!=="" ? p.price : p.price;
+    if(p.priceText!=="") o.priceText=p.priceText;
+    if(p.image) o.image=p.image;
+    if(p.imageLabel) o.imageLabel=p.imageLabel;
+    if(p.featured) o.featured=true;
+    o.createdAt=p.createdAt||Date.now();
+    return o;
+  })};
+  const out=[];
+  out.push("/* ValueTechWala catalogue — edited by the admin dashboard at admin/admin.html. */");
+  out.push("window.CATALOG = "+JSON.stringify(cat,null,2).replace(/·/g,"·")+" ;");
+  return out.join("\n")+"\n";
+}
+function b64(blob){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result.split(",")[1]);fr.onerror=rej;fr.readAsDataURL(blob);});}
+
+/* ---------- RENDER: product list ---------- */
+function priceText(p){return p.priceText!=""? p.priceText : (p.price==null?"—":"₹"+Number(p.price).toLocaleString("en-IN"));}
+function renderList(){
+  const q=$("#listSearch").value.trim().toLowerCase();
+  const list=CAT.products.filter(p=>!q||(p.name+" "+p.brand+" "+p.category).toLowerCase().includes(q));
+  $("#pCount").textContent="· "+CAT.products.length;
+  const el=$("#plist");
+  if(!list.length){ el.innerHTML='<div class="empty-list">No products found.</div>'; return; }
+  el.innerHTML=list.map(p=>`
+    <div class="pitem ${p.id===selId?"sel":""}" data-id="${p.id}">
+      <div class="thumb">${previewSrc(p)?`<img src="${previewSrc(p)}" alt="">`:(p.brand||"V").charAt(0).toUpperCase()}</div>
+      <div class="meta">
+        <div class="n">${esc(p.name)} <span class="badge-cat">${esc(p.category)}</span></div>
+        <div class="s">${esc(p.brand)}${p.featured?' · <span style="color:var(--accent-ink);font-weight:700">★ featured</span>':""}</div>
+      </div>
+      <div class="p">${esc(priceText(p))}</div>
+      ${p.featured?`<svg class="star" width="14" height="14"><use href="#a-star"/></svg>`:""}
+    </div>`).join("");
+  $$("#plist .pitem").forEach(n=>n.onclick=()=>select(n.dataset.id));
+}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+/* ---------- RENDER: editor ---------- */
+function renderEditor(){
+  const p=CAT.products.find(x=>x.id===selId);
+  const body=$("#editorBody");
+  if(!p){ body.innerHTML='<p class="hint">Select a product on the left, or add a new one.</p>'; $("#editorTitle").textContent="Product"; $("#preview").innerHTML=""; return; }
+  $("#editorTitle").textContent="Edit · "+p.name;
+  body.innerHTML=`
+    <div class="row2">
+      <label class="field"><span>Name</span><input class="inp" id="f_name" value="${escAttr(p.name)}"></label>
+      <label class="field"><span>Brand</span><input class="inp" id="f_brand" value="${escAttr(p.brand)}"></label>
+    </div>
+    <div class="row2">
+      <label class="field"><span>Category</span>
+        <select class="sel" id="f_cat">
+          ${["phone","laptop","accessory","care"].map(c=>`<option value="${c}" ${p.category===c?"selected":""}>${{phone:"Smartphone",laptop:"Laptop",accessory:"Accessory",care:"AppleCare+"}[c]}</option>`).join("")}
+        </select>
+      </label>
+      <label class="field"><span>Label shown on card</span><input class="inp" id="f_cond" value="${escAttr(p.condition)}" placeholder="Brand new · Sealed pack"></label>
+    </div>
+    <label class="field"><span>Specs <em style="font-weight:400;text-transform:none;color:var(--muted)">(one per line)</em></span>
+      <textarea class="txt" id="f_specs" rows="3" placeholder="12 GB RAM&#10;256 GB">${esc(p.specs.join("\n"))}</textarea>
+    </label>
+    <div class="row3">
+      <label class="field"><span>Price (₹)</span><input class="inp" id="f_price" type="number" min="0" step="1" value="${p.price==null?"":p.price}"></label>
+      <label class="field" style="grid-column:span 2"><span>OR custom price text</span><input class="inp" id="f_ptext" value="${escAttr(p.priceText)}" placeholder="e.g. Minimum 11% discount (leave blank for a number)"></label>
+    </div>
+    <label class="field"><span>Photo</span>
+      <div class="img-box">
+        <div class="img-preview" id="imgPrev">${previewSrc(p)?`<img src="${previewSrc(p)}" alt="">`:`<span class="none">No photo</span>`}</div>
+        <div class="img-tools">
+          <label class="drop" id="drop" for="imgInput">Drop a photo here or <b>browse</b> — auto-resized &amp; compressed</label>
+          <input class="inp" id="f_imgpath" value="${escAttr(p.image)}" placeholder="assets/products/my-photo.webp" style="font-size:12.5px">
+          <input class="inp" id="f_imglabel" value="${escAttr(p.imageLabel)}" placeholder="optional small caption on the card" style="font-size:12.5px">
+          <div style="display:flex;gap:6px">
+            <button class="btn btn-ghost btn-sm" id="removeImg">Remove photo</button>
+            <button class="btn btn-ghost btn-sm" id="renameImg">Use a photo I added</button>
+          </div>
+        </div>
+      </div>
+    </label>
+    <div class="check" style="display:flex">
+      <input type="checkbox" id="f_feat" ${p.featured?"checked":""}>
+      <div class="lb">Feature on the homepage hero<small>One product is shown as the big card at the top of the store.</small></div>
+    </div>`;
+  bindEditor(p);
+  renderPreview(p);
+}
+function escAttr(s){return esc(s).replace(/"/g,"&quot;");}
+
+function bindEditor(p){
+  const get=id=>$("#"+id);
+  const commit=()=>{ readEditor(p); renderList(); saveLocal(); };
+  get("f_name").onchange=()=>{p.name=get("f_name").value||"Untitled"; commit();};
+  get("f_brand").onchange=()=>{p.brand=get("f_brand").value; commit();};
+  get("f_cat").onchange=()=>{p.category=get("f_cat").value; commit();};
+  get("f_cond").onchange=()=>{p.condition=get("f_cond").value||"Brand new · Sealed pack"; commit();};
+  get("f_specs").onchange=()=>{p.specs=get("f_specs").value.split("\n").map(s=>s.trim()).filter(Boolean); commit();};
+  get("f_price").onchange=()=>{p.price=get("f_price").value===""?null:parseFloat(get("f_price").value); commit();};
+  get("f_ptext").onchange=()=>{p.priceText=get("f_ptext").value; commit();};
+  get("f_imgpath").onchange=()=>{p.image=get("f_imgpath").value.trim(); commit();};
+  get("f_imglabel").onchange=()=>{p.imageLabel=get("f_imglabel").value.trim(); commit();};
+  get("f_feat").onchange=()=>{p.featured=get("f_feat").checked; if(p.featured) CAT.products.forEach(o=>{if(o.id!==p.id)o.featured=false;}); commit();};
+
+  // image upload
+  const drop=get("drop");
+  get("imgInput").onchange=e=>{ const f=e.target.files[0]; if(f) uploadImage(p,f); e.target.value=""; };
+  ["dragover","dragenter"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("drag");}));
+  ["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{if(ev==="dragleave"){}e.preventDefault();drop.classList.remove("drag");}));
+  drop.addEventListener("drop",e=>{ const f=e.dataTransfer.files[0]; if(f) uploadImage(p,f); });
+  get("removeImg").onclick=()=>{ p.image=""; p.imageLabel=""; const b=imgBlob.get(p.id); if(b){URL.revokeObjectURL(b.url);imgBlob.delete(p.id);} renderEditor(); renderList(); saveLocal(); };
+  get("renameImg").onclick=()=>toast("Uploaded photos publish automatically — no need to name them.");
+}
+function readEditor(p){ /* no-op; we write on change */ }
+
+async function uploadImage(p,file){
+  try{
+    const {blob,ext}=await processImageFile(file);
+    const base=slugify(p.name+"-"+p.brand)||"image";
+    const name="assets/products/"+base+"."+ext;
+    const b={blob,url:URL.createObjectURL(blob),name};
+    const old=imgBlob.get(p.id); if(old)URL.revokeObjectURL(old.url);
+    imgBlob.set(p.id,b);
+    p.image=name; p.imageLabel=p.imageLabel||"Product image";
+    renderEditor(); renderList(); saveLocal();
+    toast("Photo compressed ("+(blob.size/1024).toFixed(0)+" KB) — will upload on publish.");
+  }catch(err){ toast("Image error: "+err.message); }
+}
+function select(id){ selId=id; renderList(); renderEditor(); }
+
+/* ---------- preview ---------- */
+function renderPreview(p){
+  const bc = p.category==="care"?"plan": /unused|activated|pre-?owned|open box|refurb/i.test(p.condition||"")?"exception":"new";
+  const bl = p.condition||"Brand new · Sealed";
+  const catLabel={phone:"Smartphone",laptop:"Laptop",accessory:"Accessory",care:"Protection plan"}[p.category]||p.category;
+  $("#preview").innerHTML=`
+    <div class="ph" style="background:var(--surface-2)">
+      <span style="position:absolute;top:10px;left:10px;font-size:10px;font-weight:700;padding:4px 8px;border-radius:7px;${bc==="new"?"background:var(--accent);color:var(--accent-ink)":bc==="plan"?"background:#EEF1F4;color:#3a4550":"background:#FBEFD5;color:#7a5b12"}">${esc(bl)}</span>
+      ${previewSrc(p)?`<img src="${previewSrc(p)}" alt="">`:`<div style="width:70px;height:70px;border-radius:50%;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:26px">${esc((p.brand||"V").charAt(0).toUpperCase())}</div>`}
+    </div>
+    <div class="bd">
+      <div class="b">${esc(p.brand)} / ${catLabel}</div>
+      <h3>${esc(p.name)}</h3>
+      <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:6px">${(p.specs||[]).map(s=>`<span style="background:var(--surface-2);border-radius:5px;font-size:10.5px;padding:3px 6px">${esc(s)}</span>`).join("")}</div>
+      <div class="pr" style="margin-top:10px">${p.priceText!==""?`<span class="q">${esc(p.priceText)}</span>`: (p.price==null?"—":"₹"+Number(p.price).toLocaleString("en-IN"))}</div>
+    </div>`;
+}
+
+/* ---------- add / delete / duplicate ---------- */
+function addProduct(){
+  const p=normProduct({id:newId("new-product"),name:"New product",brand:"",category:"phone",specs:[],condition:"Brand new · Sealed pack",price:null,image:"",imageLabel:""});
+  p.createdAt=Date.now();
+  CAT.products.unshift(p); selId=p.id; saveLocal(); renderList(); renderEditor(); toast("New product added.");
+}
+function confirmBox(title,msg,okText,cb){
+  const d=$("#confirmDialog"); $("#confirmTitle").textContent=title; $("#confirmMsg").textContent=msg; $("#confirmOk").textContent=okText||"Confirm";
+  const ok=$("#confirmOk"); const prev=ok.onclick; ok.onclick=()=>{ d.close(); cb(); };
+  const cancel=$("#confirmCancel"); cancel.onclick=()=>d.close();
+  d.showModal();
+  d.addEventListener("close",()=>{ok.onclick=prev;},{once:true});
+}
+function deleteSelected(){
+  const p=CAT.products.find(x=>x.id===selId); if(!p)return;
+  confirmBox("Delete this product?","Remove “"+p.name+"” from the store. This takes effect on your next publish.","Delete",()=>{
+    CAT.products=CAT.products.filter(x=>x.id!==p.id);
+    const b=imgBlob.get(p.id); if(b)URL.revokeObjectURL(b.url); imgBlob.delete(p.id);
+    selId=CAT.products[0]?.id||null; saveLocal(); renderList(); renderEditor(); toast("Product removed — publish to update the site.");
+  });
+}
+function duplicateSelected(){
+  const p=CAT.products.find(x=>x.id===selId); if(!p)return;
+  const copy=normProduct({ ...p, id:newId(p.name+"-copy"), name:p.name+" (copy)", featured:false, image:"", price:p.price });
+  copy.createdAt=Date.now();
+  const i=CAT.products.findIndex(x=>x.id===p.id); CAT.products.splice(i+1,0,copy);
+  selId=copy.id; saveLocal(); renderList(); renderEditor(); toast("Duplicated — edit the copy, it has no photo yet.");
+}
+
+/* ---------- settings ---------- */
+function loadSettings(){
+  $("#cfg_wa").value=CAT.config.whatsappNumber||"";
+  $("#cfg_ig").value=CAT.config.instagram||"";
+  $("#cfg_url").value=CAT.config.publicSiteUrl||"";
+  $("#gh_repo").value=localStorage.getItem(REPO)||"j2747250-sketch/valuetechwala";
+  $("#gh_branch").value="main";
+  $("#gh_token").value=localStorage.getItem(TOKEN)||"";
+}
+function saveSettings(){
+  CAT.config.whatsappNumber=$("#cfg_wa").value.trim();
+  CAT.config.instagram=$("#cfg_ig").value.trim();
+  CAT.config.publicSiteUrl=$("#cfg_url").value.trim();
+  saveLocal();
+}
+$$(".top #publishBtn, .layout input").forEach(el=>{ if(el.matches("#cfg_wa,#cfg_ig,#cfg_url")) el.addEventListener("change",saveSettings); });
+
+/* ---------- PUBLISH: GitHub API ---------- */
+async function gh(api,path,opts={}){
+  const repo=$("#gh_repo").value.trim().replace(/^\/+/,"");
+  const token=localStorage.getItem(TOKEN)||$("#gh_token").value.trim();
+  if(!repo||!token) throw new Error("Set owner/repo and a token first.");
+  const r=await fetch("https://api.github.com/"+api,{method:path,headers:Object.assign({
+    Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28",
+    Authorization:"Bearer "+token, "Content-Type":"application/json"},opts.headers||{}),
+    body:opts.body?JSON.stringify(opts.body):undefined,
+  });
+  const data=await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error((data.message||data.errors?.map(e=>e.message||e).join(", ")||("GitHub error "+r.status)));
+  return data;
+}
+async function publishToGitHub(){
+  const st=$("#pubStatus"); showStatus("info","Publishing… collecting what changed.");
+  saveSettings(); const repo=$("#gh_repo").value.trim().replace(/^\/+/,"");
+  const branch=$("#gh_branch").value.trim()||"main";
+  const owner=repo.split("/")[0], reponame=repo.split("/").slice(1).join("/");
+  try{
+    // 1. existing files in assets/products
+    let existing={};
+    try{ const dir=await gh("repos/"+repo+"/contents/assets/products","GET").catch(()=>[]);
+      (Array.isArray(dir)?dir:[]).forEach(f=>{ if(f.type==="file") existing[f.name]=f.sha; });
+    }catch(_){}
+    const byPath={}; Object.keys(existing).forEach(n=>byPath["assets/products/"+n]=existing[n]);
+
+    // 2. catalog.js sha
+    let catSha; try{ catSha=(await gh("repos/"+repo+"/contents/data/catalog.js","GET")).sha; }catch(_){}
+
+    // 3. build commit files
+    const files=[];
+    files.push({ path:"data/catalog.js", content:await b64(new Blob([buildCatalogText()])) , encoding:"base64", ...(catSha?{sha:catSha}:{}) });
+    for(const p of CAT.products){
+      const b=imgBlob.get(p.id);
+      const path=p.image; if(!b||!path) continue;
+      files.push({ path, content:await b64(b.blob), encoding:"base64", ...(byPath[path]?{sha:byPath[path]}:{}) });
+    }
+    // de-dup paths (in case two products point to same image)
+    const seen=new Set(), uniq=files.filter(f=>{ if(seen.has(f.path))return false; seen.add(f.path); return true; });
+
+    const commit=await gh("repos/"+repo+"/commits","POST",{body:{
+      message:"Update catalogue via admin dashboard",
+      branch, files:uniq,
+    }});
+    const commitUrl=commit.html_url;
+    // clear uploaded blobs (now in repo)
+    imgBlob.forEach(b=>URL.revokeObjectURL(b.url)); imgBlob.clear();
+    localStorage.setItem(REPO,repo);
+    showStatus("ok","Published ✅  Commit: "+commitUrl+"  —  Pages will be live in ~1 minute. Refresh valuetechwala.com to see it.");
+  }catch(err){
+    showStatus("err","Publish failed: "+err.message+"  (Check the token scope and that the repo exists. Or use “Download files instead”.)");
+  }
+}
+
+/* ---------- PUBLISH: download fallback (no token) ---------- */
+async function downloadBundle(){
+  saveSettings();
+  const blob=new Blob([buildCatalogText()],{type:"text/javascript"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="catalog.js"; a.click();
+  toast("Downloaded catalog.js — save it as data/catalog.js and push.");
+  // any pending images -> zip
+  const newImages=[];
+  for(const p of CAT.products){ const b=imgBlob.get(p.id); if(b&&p.image) newImages.push({path:p.image,name:b.name.replace(/^assets\/products\//,""),blob:b.blob}); }
+  if(newImages.length){
+    const files=[];
+    for(const i of newImages){ const buf=new Uint8Array(await i.blob.arrayBuffer()); files.push({name:i.name,data:buf}); }
+    const zip=await makeZip(files);
+    const z=document.createElement("a"); z.href=URL.createObjectURL(new Blob([zip],{type:"application/zip"})); z.download="new-images.zip"; z.click();
+    toast("Downloaded new-images.zip — extract into assets/products/ then push.");
+  }
+  showStatus("info","Files downloaded. Put <b>catalog.js</b> at <b>data/</b> and <b>new-images.zip</b> contents into <b>assets/products/</b>, then git push. The site updates automatically.");
+}
+/* minimal STORE-method zip writer */
+function crcTable(){const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);t[n]=c>>>0;}return t;}
+const CRC=crcTable();
+function crc32(u8){let c=0xFFFFFFFF;for(let i=0;i<u8.length;i++)c=CRC[(c^u8[i])&0xFF]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+function makeZip(entries){
+  const enc=new TextEncoder(); const files=[]; let offset=0; const chunks=[];
+  for(const e of entries){
+    const name=enc.encode(e.name); const data=e.data; const crc=crc32(data);
+    const dh=new Uint8Array(30+name.length);
+    const dv=dh.buffer?new DataView(dh.buffer):null; const v=new DataView(dh.buffer,dh.byteOffset,dh.byteLength);
+    v.setUint32(0,0x04034b50,true); v.setUint16(4,20,true); v.setUint16(6,0,true);
+    v.setUint16(8,0,true); v.setUint16(10,0,true);
+    v.setUint32(14,crc,true); v.setUint32(18,data.length,true); v.setUint32(22,data.length,true);
+    v.setUint16(26,name.length,true);
+    dh.set(name,30);
+    chunks.push(dh,data);
+    files.push({name,dh,crc,size:data.length,offset});
+    offset+=dh.length+data.length;
+  }
+  const cd=[]; let cdSize=0;
+  for(const f of files){
+    const cdh=new Uint8Array(46+f.name.length); const v=new DataView(cdh.buffer,cdh.byteOffset,cdh.byteLength);
+    v.setUint32(0,0x02014b50,true); v.setUint16(4,20,true); v.setUint16(6,20,true);
+    v.setUint16(8,0,true); v.setUint16(10,0,true);
+    v.setUint32(16,f.crc,true); v.setUint32(20,f.size,true); v.setUint32(24,f.size,true);
+    v.setUint16(28,f.name.length,true);
+    v.setUint32(42,f.offset,true);
+    cdh.set(f.name,46);
+    cd.push(cdh); cdSize+=cdh.length;
+  }
+  const end=new Uint8Array(22); const ev=new DataView(end.buffer);
+  ev.setUint32(0,0x06054b50,true); ev.setUint16(8,files.length,true); ev.setUint16(10,files.length,true);
+  ev.setUint32(12,cdSize,true); ev.setUint32(16,offset,true);
+  return new Blob([...chunks,...cd,end],{type:"application/zip"});
+}
+
+/* ---------- status / toast ---------- */
+function showStatus(type,msg){ const el=$("#pubStatus"); el.className="status "+type; el.innerHTML=msg; }
+let toastT; function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),3200); }
+
+/* ---------- boot ---------- */
+function boot(){
+  loadSettings();
+  // 1) try the live catalogue (only works when served over http from the repo root)
+  fetch("../data/catalog.js",{cache:"no-store"}).then(r=>{ if(!r.ok)throw 0; return r.text(); })
+    .then(t=>{ loadFromText(t); setSourceHint("live"); afterLoad(); })
+    .catch(()=>{
+      const saved=localStorage.getItem(KEY);
+      if(saved){ try{ CAT=JSON.parse(saved); CAT.products=CAT.products.map(normProduct); setSourceHint("local"); }catch(_){} }
+      afterLoad();
+    });
+}
+function afterLoad(){
+  CAT.products=CAT.products.map(normProduct);
+  selId=CAT.products[0]?.id||null;
+  loadSettings(); renderList(); renderEditor(); saveLocal();
+}
+
+/* wire up controls */
+$("#addBtn").onclick=addProduct;
+$("#delBtn").onclick=deleteSelected;
+$("#dupBtn").onclick=duplicateSelected;
+$("#listSearch").oninput=renderList;
+$("#tokenHelp").onclick=()=>$("#tokenDialog").showModal();
+$("#tokenBtn").onclick=()=>{ localStorage.setItem(TOKEN,$("#gh_token").value.trim()); toast("Token saved to this browser."); };
+$("#gh_repo").addEventListener("change",()=>localStorage.setItem(REPO,$("#gh_repo").value.trim()));
+$("#doPublish").onclick=publishToGitHub;
+$("#doDownload").onclick=downloadBundle;
+$("#publishBtn").onclick=()=>{ location.hash=""; setTimeout(()=>$("#pubStatus").scrollIntoView({behavior:"smooth",block:"center"}),0);
+  if(!localStorage.getItem(TOKEN)&&!$("#gh_token").value.trim()){ showStatus("info","Add a GitHub token to publish in one click — or use “Download files instead” below."); setTimeout(()=>$("#pubStatus").scrollIntoView({behavior:"smooth",block:"center"}),50); } };
+$("#loadBtn").onclick=()=>$("#loadInput").click();
+$("#loadInput").onchange=e=>{ const f=e.target.files[0]; if(!f)return; const rd=new FileReader(); rd.onload=()=>{ try{ loadFromText(rd.result); setSourceHint("file"); afterLoad(); toast("Catalogue loaded from file."); }catch(err){ toast("Load failed: "+err.message); } }; rd.readAsText(f); e.target.value=""; };
+
+boot();
+</script>
+</body>
+</html>
