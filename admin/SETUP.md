@@ -21,7 +21,10 @@ valuetechwala.com →  your visitors see it live (~1 min)
 ## One-time setup (do this ONCE)
 
 ### 0. Log in with a code by email (OTP)
-The panel is locked for everyone. To open it you press **Send login code**, and a **6-digit code is emailed to `support@valuetechwala.com`** — enter it and you're in. Only someone who can read that inbox can get in. The code is single-use, valid 10 minutes; after a successful login the panel stays unlocked on your device for 10 minutes.
+The panel is locked for everyone. To open it you press **Send login code**, and a **6-digit code is emailed to your inbox** — currently `j2747250@gmail.com` (the relay's `LOGIN_EMAIL`). Enter the code and you're in. Only someone who can read that inbox can get in. The code is single-use, valid 10 minutes; after a successful login the panel stays unlocked on your device for 10 minutes.
+
+> **Changing the login inbox:** edit the worker's `LOGIN_EMAIL` var (Cloudflare → Workers → vtw-login → Settings → Variables; or `cd admin && npx wrangler variables set "LOGIN_EMAIL=you@x.com" --config wrangler.json`) and keep the display constant `RELAY_TARGET` in `admin/admin.html` in sync (display-only).
+> **Using `support@valuetechwala.com` instead:** Resend's free plan can only mail your *own verified* address or a *verified domain*. To mail support@ on valuetechwala.com: Resend → **Domains** → verify `valuetechwala.com` (DNS records, ~minutes–hours), set the worker var `RESEND_FROM` to e.g. `ValueTechWala <support@valuetechwala.com>`, then set `LOGIN_EMAIL` to that address. Until then it's your Gmail.
 
 **How it's wired (already deployed for you):**
 - The panel's source contains *no* secret. It just calls a tiny **relay** — a Cloudflare Worker at `https://vtw-login.rupeeresolve-tools.workers.dev` (free tier).
@@ -55,7 +58,7 @@ That's the one-time setup. Done.
 
 ## Daily use (add / change / remove products)
 
-1. Open the admin panel and **sign in**: *Send login code* → check `support@valuetechwala.com` → enter the 6-digit code. (You stay signed in for 10 minutes.)
+1. Open the admin panel and **sign in**: *Send login code* → check the login inbox (`j2747250@gmail.com` today; see step 0 to change it) → enter the 6-digit code. (You stay signed in for 10 minutes.)
 2. **Add a product:** `+ Add product` → fill name, brand, category, label, specs, price.
    - For “from ₹” / “ask for a quote” style pricing, leave **Price** blank and put the text in **OR custom price text**.
 3. **Photo:** drop an image on the **Photo** box. It's resized to 900px max and compressed to WebP right in your browser — you never upload the original.
@@ -109,7 +112,7 @@ In the admin's **Store settings**: WhatsApp number (used by every “Ask on What
 
 ## Security note
 
-- **OTP by email** — the panel boots locked and only opens with a code emailed to `support@valuetechwala.com`. The code is 6 digits, single-use, expires in 10 minutes, and the relay limits sends (3 per IP per 10 minutes) and wrong guesses (5 per code). The credential that matters is **your email inbox**, not anything in the page source.
+- **OTP by email** — the panel boots locked and only opens with a code emailed to your login inbox (`j2747250@gmail.com` today — the relay's `LOGIN_EMAIL`). The code is 6 digits, single-use, expires in 10 minutes, and the relay limits sends (3 per IP per 10 min) and verify attempts (10 per IP, 5 per code). The credential that matters is **your email inbox**, not anything in the page source.
 - **Relay holds the secrets** — the Resend API key and the session-signing secret live in the Cloudflare Worker's *Secrets*, never in the repo or the panel. A leaked repo still can't send logins.
 - **GitHub token** — the other credential involved lives only in *your* browser. Without it the panel can do nothing, and with it the token can only touch this one repo.
 - If the relay worker is ever deleted/lost: it's ~150 lines, re-deploy it in 5 minutes, and set the same `OTP_SECRET` if you want old sessions to keep working (otherwise just log in again).

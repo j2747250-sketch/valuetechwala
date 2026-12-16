@@ -12,11 +12,20 @@
 //   2. Settings → Variables and Secrets:
 //        RESEND_API_KEY  (secret)  your key from resend.com/api/keys
 //        OTP_SECRET      (secret)  any long random string, e.g. `openssl rand -hex 32`
-//        LOGIN_EMAIL      (var)    support@valuetechwala.com
+//        LOGIN_EMAIL      (var)    j2747250@gmail.com (today; your verified
+//                                   Resend address — see header note for domains)
 //        RESEND_FROM      (var, optional) e.g. "ValueTechWala <admin@valuetechwala.com>"
 //                                   (only if you verify your domain at Resend → Domains)
 //   3. Workers → your worker → Storage → KV Namespace → create "OTPS", bind as OTPS
-//   4. Deploy, copy the URL (https://<name>.<you>.workers.dev), paste it into the panel.
+//   4. Deploy. The panel already defaults to the live URL
+//      (https://vtw-login.rupeeresolve-tools.workers.dev); if you move it,
+//      update DEFAULT_RELAY in admin/admin.html.
+//
+//   Config already set on the live worker:
+//     vars:    LOGIN_EMAIL=j2747250@gmail.com (Resend free plan: your own
+//              verified address; to use a domain like support@valuetechwala.com,
+//              verify it at Resend → Domains, set RESEND_FROM, then LOGIN_EMAIL)
+//     secrets: RESEND_API_KEY, OTP_SECRET
 
 const CODE_TTL = 10 * 60;   // code lifetime (seconds)
 const MAX_TRIES = 5;        // wrong-code attempts per code, then the code is voided
@@ -116,7 +125,7 @@ async function doSend(env, ip, origin) {
   });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) return json({ error: "email failed: " + (j.message || "HTTP " + r.status) }, 502, origin);
-  return json({ ok: true, code_ttl: CODE_TTL, cooldown: 30 }, 200, origin);
+  return json({ ok: true, code_ttl: CODE_TTL, cooldown: 30, to: env.LOGIN_EMAIL }, 200, origin);
 }
 
 async function doVerify(env, body, ip, origin) {

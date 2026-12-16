@@ -593,6 +593,9 @@ function duplicateSelected(){
      panel is locked for everyone. */
 const SESSION_KEY="vtw.otp.session", RELAY_KEY="vtw.otp.relay";
 const DEFAULT_RELAY="https://vtw-login.rupeeresolve-tools.workers.dev";
+// The relay's LOGIN_EMAIL (worker var, changeable server-side without a panel
+// deploy). Displayed in the hint so the user knows which inbox gets codes.
+const RELAY_TARGET="j2747250@gmail.com";
 function readJSON(key){ try{ return JSON.parse(localStorage.getItem(key)||"null"); }catch(_){ return null; } }
 function activeSession(){ const s=readJSON(SESSION_KEY); return (s&&s.token&&s.exp>Date.now())?s:null; }
 function validRelayUrl(u){ return !!u&&/^https?:\/\/[^\s]+$/.test(u)&&(u.startsWith("https://")||u.startsWith("http://localhost")||u.startsWith("http://127.0.0.1")); }
@@ -611,7 +614,7 @@ function renderLock(){
   const relayReady=!!relayUrl();
   body.innerHTML=
     '<h2>Sign in with a login code</h2>'
-    + '<p class="hint">We\'ll email a 6-digit code to <b>support@valuetechwala.com</b>. Only the inbox holder can open this panel.</p>'
+    + '<p class="hint">We\'ll email a 6-digit code to the relay\'s configured inbox (<b>'+esc(RELAY_TARGET||'support@valuetechwala.com')+'</b>). Only that inbox holder can open this panel.</p>'
     + (relayReady
       ? '<button class="btn btn-primary" id="lockSend"><svg><use href="#a-mail"/></svg> Send login code</button>'
       : '<p class="hint" style="margin-bottom:12px;color:#8a6d1a"><b>Relay not configured yet.</b> Save the login relay URL below (one-time, ~5 minutes) — then the Send button appears.</p>'
@@ -646,7 +649,7 @@ function renderLock(){
     sendBtn.disabled=false; sendBtn.innerHTML='<svg><use href="#a-mail"/></svg> Send login code';
     if(r.ok){
       showCodeStep();
-      $("#lockNote").textContent="Code sent to support@valuetechwala.com — check your inbox. "+(r.cooldown?"Re-send unlocks in ~"+Math.ceil(r.cooldown/60)+" min.":"");
+      $("#lockNote").textContent="Code sent to "+(r.to||"your inbox")+" — check your inbox. "+(r.cooldown?"Re-send unlocks in ~"+Math.ceil(r.cooldown/60)+" min.":"");
       const now=Date.now(), end=now+((r.code_ttl||600)*1000);
       if(lockSendT) clearInterval(lockSendT);
       lockSendT=setInterval(()=>{
