@@ -20,6 +20,13 @@ valuetechwala.com →  your visitors see it live (~1 min)
 
 ## One-time setup (do this ONCE)
 
+### 0. Set a password for the admin panel (10 seconds)
+The first time *you* open the panel it asks you to **create a password**. From then on the panel is locked — it shows the product list, the editor and the Publish button only after you enter it.
+
+- The password is stored **only in your own browser**, on your device (a salted SHA-256 hash in localStorage) — it is never sent anywhere and the panel never runs without it.
+- If you use a different device or browser, you'll get the "create your password" screen again — set it there too.
+- Forgot it? Clear the browser's site data for `valuetechwala.com` (or delete the `vtw.admin.auth` key) and set a new one. That's the same as anyone else's view — the password protects against drive-by visitors, not someone who has your browser profile.
+
 ### 1. Create a GitHub token (5 minutes)
 1. GitHub → your avatar → **Settings** → **Developer settings** → **Personal access tokens** → **Tokens (fine-grained)** → **Generate new token**.
 2. **Expiration:** pick 90+ days (or no expiry if you prefer).
@@ -89,4 +96,6 @@ In the admin's **Store settings**: WhatsApp number (used by every “Ask on What
 
 ## Security note
 
-The site and the admin are public. That's fine — the admin can only *change* things by authenticating with *your* token, and only ever against your repo. Nothing on the site holds real credentials.
+- **Password gate** — the admin panel boots locked and only shows the dashboard after your password. It's a client-side lock (GitHub Pages has no server to do real logins), so it stops casual visitors, not someone inspecting the source. The layer that actually protects your repo is the next one:
+- **GitHub token** — the only real credential involved lives in *your* browser only. Without it the panel can do nothing (publishing a blank/no-token publish is a friendly no-op), and even with it, the token can only touch this one repo.
+- Nothing on the public site holds credentials. If you ever want the panel itself undiscoverable, move `admin/admin.html` to a less obvious path — the gate works anywhere.

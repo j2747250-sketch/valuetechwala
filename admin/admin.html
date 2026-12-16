@@ -138,6 +138,20 @@ section.card>.panel-body{padding:16px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,10px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:11px;font-size:13px;font-weight:600;z-index:90;opacity:0;pointer-events:none;transition:.2s;max-width:calc(100% - 40px);text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 
+/* lock screen */
+.lockwrap{position:fixed;inset:0;z-index:200;background:var(--bg);display:grid;place-items:center;padding:20px}
+.lockwrap.hidden{display:none}
+.lockcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);max-width:400px;width:100%;padding:28px}
+.lockcard .lc-brand{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:16px}
+.lockcard .lc-brand img{width:40px;height:40px;border-radius:10px}
+.lockcard .lc-brand .t{font-weight:800;letter-spacing:-.02em}
+.lockcard .lc-brand .t span{color:var(--muted);font-weight:600}
+.lockcard .lc-sub{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center;margin-top:2px}
+.lockcard h2{font-size:17px;text-align:center;margin:0 0 6px}
+.lockcard .hint{margin:0 0 14px;text-align:center}
+.lockcard .fineprint{font-size:11.5px;text-align:center;margin:14px 0 0}
+.lockcard .btn{width:100%}
+
 /* dialogs */
 dialog{border:0;border-radius:var(--radius);max-width:460px;width:calc(100% - 40px);padding:24px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
 dialog::backdrop{background:rgba(15,18,14,.5)}
@@ -168,6 +182,7 @@ dialog code{background:var(--surface-2);border-radius:4px;padding:1px 5px;font-s
   <symbol id="a-dl" viewBox="0 0 24 24"><path d="M12 4v11m-5-4 5 5 5-5M4 19h16" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="a-github" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.47-1.1-1.47-.9-.62.07-.6.07-.6.99.07 1.51 1.02 1.51 1.02.88 1.5 2.3 1.07 2.87.82.09-.65.34-1.08.62-1.33-2.14-.25-4.4-1.07-4.4-4.78 0-1.06.38-1.92 1-2.6-.1-.24-.44-1.23.1-2.58 0 0 .82-.26 2.7 1a9.4 9.4 0 0 1 5 0c1.88-1.26 2.7-1 2.7-1 .54 1.35.2 2.34.1 2.58.64.68 1 1.54 1 2.6 0 3.72-2.27 4.53-4.43 4.77.35.3.66.9.66 1.82v2.7c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" fill="currentColor"/></symbol>
   <symbol id="a-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="a-lock" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/><circle cx="12" cy="15.5" r="1.4" fill="currentColor" stroke="none"/></g></symbol>
   <symbol id="a-copy" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></g></symbol>
 </svg>
 
@@ -179,10 +194,22 @@ dialog code{background:var(--surface-2);border-radius:4px;padding:1px 5px;font-s
   </div>
   <div class="saveState">
     <span class="hint" id="sourceHint">Loading…</span>
+    <button class="btn btn-ghost btn-sm" id="lockBtn" title="Lock the admin panel"><svg><use href="#a-lock"/></svg> Lock</button>
     <button class="btn btn-ghost btn-sm" id="loadBtn"><svg><use href="#a-dl"/></svg> Load file</button>
     <button class="btn btn-accent btn-sm" id="publishBtn" style="min-height:38px"><svg><use href="#a-up"/></svg> Publish</button>
   </div>
 </div></div>
+
+<!-- lock screen -->
+<div class="lockwrap hidden" id="lockScreen">
+  <div class="lockcard">
+    <div class="lc-brand">
+      <img src="../logo.webp" alt="ValueTechWala">
+      <div><div class="t">ValueTech<span>Wala</span></div><div class="lc-sub">Store Admin</div></div>
+    </div>
+    <div id="lockBody"></div>
+  </div>
+</div>
 
 <div class="shell layout">
   <!-- LEFT: product list -->
@@ -544,6 +571,78 @@ function duplicateSelected(){
   selId=copy.id; saveLocal(); renderList(); renderEditor(); toast("Duplicated — edit the copy, it has no photo yet.");
 }
 
+/* ---------- admin password gate ----------
+   Client-side only (GitHub Pages is a static host, no server):
+   - First visit you set a password; a SALTED SHA-256 hash is stored in THIS
+     browser (localStorage) — the password itself is never stored or sent.
+   - Every page load afterwards starts LOCKED until the password is entered.
+   - "Lock" re-locks on demand; reloading always re-locks too.
+   This stops casual access. The only sensitive thing in this panel is your
+   GitHub token, which also lives only in your browser and is required to
+   publish — without it nothing here changes the live site. */
+const AUTHKEY="vtw.admin.auth";
+function authHash(){ try{ const j=JSON.parse(localStorage.getItem(AUTHKEY)||"null"); return (j&&j.hash&&j.salt)?j:null; }catch(_){ return null; } }
+function newSalt(){ const a=new Uint8Array(16); crypto.getRandomValues(a); return [...a].map(x=>x.toString(16).padStart(2,"0")).join(""); }
+function hashPassword(pw,salt){
+  const input=salt+":"+pw;
+  if(crypto.subtle){
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(input)).then(b=>
+      [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")
+    );
+  }
+  // non-secure context (e.g. opened from file://): FNV-1a fallback — not
+  // cryptographic, but keeps the panel locked on that device too.
+  let h=0x811c9dc5;
+  for(let i=0;i<input.length;i++){ h^=input.charCodeAt(i); h=Math.imul(h,0x01000193)>>>0; }
+  return Promise.resolve(h.toString(16).padStart(8,"0"));
+}
+
+let booted=false;
+function showLock(){
+  $("#lockScreen").classList.remove("hidden");
+  const authed=!!authHash();
+  const body=$("#lockBody");
+  if(!authed){
+    body.innerHTML=
+      '<h2>Create your password</h2>'
+    + '<p class="hint">First time here. Choose a password to lock this panel. It is kept <b>only in this browser</b> as a one-way hash — never sent anywhere.</p>'
+    + '<div class="row2" style="margin-bottom:10px">'
+    + '<label class="field" style="margin:0"><span>Password</span><input class="inp" id="lockPw" type="password" autocomplete="new-password"></label>'
+    + '<label class="field" style="margin:0"><span>Confirm</span><input class="inp" id="lockPw2" type="password" autocomplete="new-password"></label></div>'
+    + '<button class="btn btn-primary" id="lockCreate" style="width:100%"><svg><use href="#a-lock"/></svg> Set password &amp; unlock</button>'
+    + '<p class="fineprint">Minimum 6 characters. Keep it to yourself — anyone with it can unlock on this device.</p>';
+    const doCreate=async()=>{
+      const pw=$("#lockPw").value, pw2=$("#lockPw2").value;
+      if(pw.length<6){ toast("Password must be at least 6 characters."); return; }
+      if(pw!==pw2){ toast("Passwords don't match."); return; }
+      const salt=newSalt();
+      localStorage.setItem(AUTHKEY, JSON.stringify({salt, hash:await hashPassword(pw,salt)}));
+      unlock();
+    };
+    $("#lockCreate").onclick=doCreate;
+    ["lockPw","lockPw2"].forEach(id=>$("#"+id).onkeydown=e=>{ if(e.key==="Enter") doCreate(); });
+    $("#lockPw").focus();
+  } else {
+    body.innerHTML=
+      '<h2>Enter your password</h2>'
+    + '<p class="hint">This panel is locked. Enter the password you set on this device to continue.</p>'
+    + '<input class="inp" id="lockPw" type="password" placeholder="Password" autocomplete="current-password" style="width:100%;margin-bottom:10px">'
+    + '<button class="btn btn-primary" id="lockGo" style="width:100%"><svg><use href="#a-lock"/></svg> Unlock</button>'
+    + '<p class="fineprint">Forgot it? Clear this site\'s storage in your browser to reset the password.</p>';
+    const go=async()=>{
+      const a=authHash();
+      const h=await hashPassword($("#lockPw").value, a.salt);
+      if(h===a.hash){ unlock(); }
+      else{ toast("Wrong password."); $("#lockPw").value=""; $("#lockPw").focus(); }
+    };
+    $("#lockGo").onclick=go;
+    $("#lockPw").onkeydown=e=>{ if(e.key==="Enter") go(); };
+    $("#lockPw").focus();
+  }
+}
+function unlock(){ $("#lockScreen").classList.add("hidden"); if(!booted){ booted=true; boot(); } }
+function lockNow(){ showLock(); }
+
 /* ---------- settings ---------- */
 function loadSettings(){
   $("#cfg_wa").value=CAT.config.whatsappNumber||"";
@@ -704,10 +803,12 @@ $("#doPublish").onclick=publishToGitHub;
 $("#doDownload").onclick=downloadBundle;
 $("#publishBtn").onclick=()=>{ location.hash=""; setTimeout(()=>$("#pubStatus").scrollIntoView({behavior:"smooth",block:"center"}),0);
   if(!localStorage.getItem(TOKEN)&&!$("#gh_token").value.trim()){ showStatus("info","Add a GitHub token to publish in one click — or use “Download files instead” below."); setTimeout(()=>$("#pubStatus").scrollIntoView({behavior:"smooth",block:"center"}),50); } };
+$("#lockBtn").onclick=lockNow;
 $("#loadBtn").onclick=()=>$("#loadInput").click();
 $("#loadInput").onchange=e=>{ const f=e.target.files[0]; if(!f)return; const rd=new FileReader(); rd.onload=()=>{ try{ loadFromText(rd.result); setSourceHint("file"); afterLoad(); toast("Catalogue loaded from file."); }catch(err){ toast("Load failed: "+err.message); } }; rd.readAsText(f); e.target.value=""; };
 
-boot();
+/* start locked on every page load; boot the dashboard only after the gate passes */
+showLock();
 </script>
 </body>
 </html>
